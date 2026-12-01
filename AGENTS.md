@@ -1,0 +1,13 @@
+# Workspace Rules - mohef-absensi
+
+Before auditing, designing, writing UI/copy, or editing any code in this project, always read and follow `.agents/skills/mohef-skills/SKILL.md`, `.agents/skills/ui-ux-pro-max-skill/SKILL.md`, and `.agents/skills/modern-web-guidance/SKILL.md` first. Use the Context7 skill/MCP whenever initializing libraries or writing framework-specific code so implementation matches current official documentation.
+
+## Mandatory Defaults
+- Follow the `Communication Rules` in `.agents/skills/mohef-skills/SKILL.md`: respond in Indonesian, execute strictly 1 step at a time and wait for user confirmation before continuing, and do not write post-task summaries unless explicitly asked.
+- For UI work: if `docs/DESIGN_DIRECTION.md` does not exist yet, discuss and establish the visual direction with the user first and save the approved result to `docs/DESIGN_DIRECTION.md` before writing any frontend UI code. If it already exists, read and follow it strictly.
+- Maintain strict separation in this Decoupled Monorepo: `backend/` (Python FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL) and `frontend/` (React + TypeScript + Vite + PWA) communicate only via REST API contracts. Respect the established modular boundaries (`backend/app/modules/{auth,company,schedules,attendance,requests}` and `frontend/src/features/{auth,attendance,schedules,requests,admin}`) without deleting existing subdirectories during initialization.
+- Do not touch database schema, backend logic, or role access rules outside the active step unless explicitly requested.
+
+## Source of Truth & Documentation (`docs/`)
+- Wajib membaca dan mematuhi `docs/PRD_Absensi_dan_Jadwal_Kerja_v1.0.md` sebagai source of truth untuk seluruh batasan fitur V1, aturan bisnis (multi-tenant SaaS dengan isolasi `company_id`, karyawan onsite dengan verifikasi radius jadwal & selfie opsional terkompresi, absen di luar radius/GPS buruk/tanpa jadwal tetap tercatat dengan bendera `Perlu Tinjauan SPV`, jendela absen configurable default 1 jam sebelum masuk & 4 jam setelah pulang, status Terlambat & Pulang Cepat dengan *grace period*, maksimal 1 shift per hari termasuk lintas tengah malam, timezone per lokasi kerja, anti *self-approval* + *override* Admin/HR ber-audit log, tukar shift satu paket sesama tim di tanggal yang sama dengan cek bentrok lintas hari, *lock* periode ketat & ekspor `.xlsx` 2 sheet / `.csv`, serta notifikasi Web Push + In-App + Email fallback) sebelum membuat file atau menulis kode.
+- Baca `docs/PROGRESS.md` HANYA jika kehilangan konteks proyek atau diminta secara eksplisit. Namun, WAJIB memperbarui `docs/PROGRESS.md` secara mandiri setiap kali berhasil menyelesaikan suatu langkah besar atau fitur.
