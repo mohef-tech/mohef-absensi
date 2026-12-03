@@ -1,3 +1,5 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 import logging
 
 from fastapi import FastAPI, Request, status
@@ -11,13 +13,27 @@ from app.core.config import settings
 from app.modules.attendance.router import router as attendance_router
 from app.modules.auth.router import router as auth_router
 from app.modules.company.router import router as company_router
+from app.modules.requests.router import router as requests_router
 from app.modules.schedules.router import router as schedules_router
+from app.shared.notifications import router as notifications_router
+from app.workers.scheduler import start_scheduler, stop_scheduler
 
 logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    start_scheduler()
+    try:
+        yield
+    finally:
+        stop_scheduler()
+
 
 app = FastAPI(
     title=settings.APP_NAME,
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
@@ -77,3 +93,5 @@ app.include_router(auth_router)
 app.include_router(company_router)
 app.include_router(schedules_router)
 app.include_router(attendance_router)
+app.include_router(requests_router)
+app.include_router(notifications_router)
