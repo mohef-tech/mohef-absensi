@@ -8,8 +8,10 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
+from app.modules.attendance.router import router as attendance_router
 from app.modules.auth.router import router as auth_router
 from app.modules.company.router import router as company_router
+from app.modules.schedules.router import router as schedules_router
 
 logger = logging.getLogger(__name__)
 
@@ -73,3 +75,5 @@ async def health_check() -> dict[str, str]:
 
 app.include_router(auth_router)
 app.include_router(company_router)
+app.include_router(schedules_router)
+app.include_router(attendance_router)
