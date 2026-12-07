@@ -17,8 +17,8 @@ export default defineConfig({
         name: 'Mohef Absensi',
         short_name: 'Absensi',
         description: 'Aplikasi Absensi dan Jadwal Kerja Karyawan Onsite',
-        theme_color: '#171717',
-        background_color: '#fafafa',
+        theme_color: '#0F172A',
+        background_color: '#F1F5F9',
         display: 'standalone',
         start_url: '/',
         icons: [

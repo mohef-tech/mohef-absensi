@@ -16,13 +16,24 @@ from app.modules.company.models import (
 
 
 async def _get_or_create_super_admin(db: AsyncSession) -> User:
-    email = "superadmin@mohef-absensi.local"
+    email = "superadmin@moheftech.com"
+    legacy_email = "superadmin@mohef-absensi.local"
     stmt = select(User).where(
         User.company_id.is_(None),
         func.lower(User.email) == email,
     )
     user = (await db.execute(stmt)).scalar_one_or_none()
     if user is None:
+        legacy_stmt = select(User).where(
+            User.company_id.is_(None),
+            func.lower(User.email) == legacy_email,
+        )
+        user = (await db.execute(legacy_stmt)).scalar_one_or_none()
+        if user is not None:
+            user.email = email
+            await db.flush()
+            return user
+
         user = User(
             company_id=None,
             employee_code=None,
@@ -100,6 +111,7 @@ async def _get_or_create_company_user(
     *,
     company: Company,
     email: str,
+    legacy_email: str,
     password: str,
     full_name: str,
     employee_code: str,
@@ -114,6 +126,16 @@ async def _get_or_create_company_user(
     )
     user = (await db.execute(stmt)).scalar_one_or_none()
     if user is None:
+        legacy_stmt = select(User).where(
+            User.company_id == company.id,
+            func.lower(User.email) == legacy_email.strip().lower(),
+        )
+        user = (await db.execute(legacy_stmt)).scalar_one_or_none()
+        if user is not None:
+            user.email = normalized_email
+            await db.flush()
+            return user
+
         user = User(
             company_id=company.id,
             employee_code=employee_code,
@@ -156,7 +178,8 @@ async def seed() -> None:
             await _get_or_create_company_user(
                 db,
                 company=company,
-                email="admin@demo.mohef-absensi.local",
+                email="admin@moheftech.com",
+                legacy_email="admin@demo.mohef-absensi.local",
                 password="Admin123!",
                 full_name="Admin HR Demo",
                 employee_code="ADM001",
@@ -167,7 +190,8 @@ async def seed() -> None:
             supervisor = await _get_or_create_company_user(
                 db,
                 company=company,
-                email="spv@demo.mohef-absensi.local",
+                email="spv@moheftech.com",
+                legacy_email="spv@demo.mohef-absensi.local",
                 password="Supervisor123!",
                 full_name="Supervisor Demo",
                 employee_code="SPV001",
@@ -179,7 +203,8 @@ async def seed() -> None:
             await _get_or_create_company_user(
                 db,
                 company=company,
-                email="karyawan@demo.mohef-absensi.local",
+                email="karyawan@moheftech.com",
+                legacy_email="karyawan@demo.mohef-absensi.local",
                 password="Karyawan123!",
                 full_name="Karyawan Demo",
                 employee_code="EMP001",

@@ -1,0 +1,294 @@
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* White-label brand anchor & accent primitives */
+  --brand-anchor-light: #0f172a;
+  --brand-anchor-dark: #090e1a;
+  --brand-accent-light: #d97706;
+  --brand-accent-dark: #f59e0b;
+
+  /* Raw Light / Dark palette values */
+  --bg-page-light: #f1f5f9;
+  --bg-page-dark: #0b1120;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #0f172a;
+  --bg-raised-light: #f8fafc;
+  --bg-raised-dark: #1e293b;
+
+  --text-on-anchor-light: #f8fafc;
+  --text-on-anchor-dark: #f8fafc;
+  --text-on-anchor-muted-light: #94a3b8;
+  --text-on-anchor-muted-dark: #94a3b8;
+
+  --border-default-light: #cbd5e1;
+  --border-default-dark: #334155;
+  --border-subtle-light: rgba(15, 23, 42, 0.1);
+  --border-subtle-dark: rgba(248, 250, 252, 0.1);
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f8fafc;
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #cbd5e1;
+  --text-muted-light: #526071;
+  --text-muted-dark: #94a3b8;
+
+  --action-primary-bg-light: #0f172a;
+  --action-primary-bg-dark: #f8fafc;
+  --action-primary-hover-light: #1e293b;
+  --action-primary-hover-dark: #e2e8f0;
+  --action-primary-text-light: #ffffff;
+  --action-primary-text-dark: #0f172a;
+
+  --accent-amber-cta-bg-light: #b45309;
+  --accent-amber-cta-bg-dark: #f59e0b;
+  --accent-amber-cta-hover-light: #92400e;
+  --accent-amber-cta-hover-dark: #d97706;
+  --accent-amber-cta-text-light: #ffffff;
+  --accent-amber-cta-text-dark: #0f172a;
+  --accent-amber-text-light: #b45309;
+  --accent-amber-text-dark: #fbbf24;
+
+  /* Status tokens (Verified, Warn/Pending, Danger, Manual/Leave, Locked/Neutral) */
+  --status-verified-text-light: #157347;
+  --status-verified-text-dark: #6ee7b7;
+  --status-verified-bg-light: #ecfdf3;
+  --status-verified-bg-dark: rgba(16, 185, 129, 0.14);
+  --status-verified-border-light: #abefc6;
+  --status-verified-border-dark: rgba(52, 211, 153, 0.32);
+
+  --status-warn-text-light: #92400e;
+  --status-warn-text-dark: #fcd34d;
+  --status-warn-bg-light: #fffbeb;
+  --status-warn-bg-dark: rgba(245, 158, 11, 0.16);
+  --status-warn-border-light: #fcd34d;
+  --status-warn-border-dark: rgba(245, 158, 11, 0.36);
+
+  --status-danger-text-light: #b42318;
+  --status-danger-text-dark: #fda29b;
+  --status-danger-bg-light: #fef3f2;
+  --status-danger-bg-dark: rgba(239, 68, 68, 0.16);
+  --status-danger-border-light: #fecdca;
+  --status-danger-border-dark: rgba(248, 113, 113, 0.36);
+
+  --status-info-text-light: #1d4ed8;
+  --status-info-text-dark: #93c5fd;
+  --status-info-bg-light: #eff6ff;
+  --status-info-bg-dark: rgba(59, 130, 246, 0.16);
+  --status-info-border-light: #bfdbfe;
+  --status-info-border-dark: rgba(96, 165, 250, 0.36);
+
+  --status-neutral-text-light: #475569;
+  --status-neutral-text-dark: #cbd5e1;
+  --status-neutral-bg-light: #f1f5f9;
+  --status-neutral-bg-dark: #1e293b;
+  --status-neutral-border-light: #cbd5e1;
+  --status-neutral-border-dark: #334155;
+
+  /* Default Light semantic assignments (fallback when light-dark() is unsupported) */
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-raised: var(--bg-raised-light);
+  --bg-anchor: var(--brand-anchor-light);
+  --text-on-anchor: var(--text-on-anchor-light);
+  --text-on-anchor-muted: var(--text-on-anchor-muted-light);
+  --border-default: var(--border-default-light);
+  --border-subtle: var(--border-subtle-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --action-primary-bg: var(--action-primary-bg-light);
+  --action-primary-hover: var(--action-primary-hover-light);
+  --action-primary-text: var(--action-primary-text-light);
+  --accent-amber: var(--brand-accent-light);
+  --accent-amber-cta-bg: var(--accent-amber-cta-bg-light);
+  --accent-amber-cta-hover: var(--accent-amber-cta-hover-light);
+  --accent-amber-cta-text: var(--accent-amber-cta-text-light);
+  --accent-amber-text: var(--accent-amber-text-light);
+  --focus-ring: var(--brand-accent-light);
+
+  --status-verified-text: var(--status-verified-text-light);
+  --status-verified-bg: var(--status-verified-bg-light);
+  --status-verified-border: var(--status-verified-border-light);
+  --status-warn-text: var(--status-warn-text-light);
+  --status-warn-bg: var(--status-warn-bg-light);
+  --status-warn-border: var(--status-warn-border-light);
+  --status-danger-text: var(--status-danger-text-light);
+  --status-danger-bg: var(--status-danger-bg-light);
+  --status-danger-border: var(--status-danger-border-light);
+  --status-info-text: var(--status-info-text-light);
+  --status-info-bg: var(--status-info-bg-light);
+  --status-info-border: var(--status-info-border-light);
+  --status-neutral-text: var(--status-neutral-text-light);
+  --status-neutral-bg: var(--status-neutral-bg-light);
+  --status-neutral-border: var(--status-neutral-border-light);
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-raised: light-dark(var(--bg-raised-light), var(--bg-raised-dark));
+    --bg-anchor: light-dark(var(--brand-anchor-light), var(--brand-anchor-dark));
+    --text-on-anchor: light-dark(var(--text-on-anchor-light), var(--text-on-anchor-dark));
+    --text-on-anchor-muted: light-dark(
+      var(--text-on-anchor-muted-light),
+      var(--text-on-anchor-muted-dark)
+    );
+    --border-default: light-dark(var(--border-default-light), var(--border-default-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --action-primary-bg: light-dark(var(--action-primary-bg-light), var(--action-primary-bg-dark));
+    --action-primary-hover: light-dark(
+      var(--action-primary-hover-light),
+      var(--action-primary-hover-dark)
+    );
+    --action-primary-text: light-dark(
+      var(--action-primary-text-light),
+      var(--action-primary-text-dark)
+    );
+    --accent-amber: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+    --accent-amber-cta-bg: light-dark(
+      var(--accent-amber-cta-bg-light),
+      var(--accent-amber-cta-bg-dark)
+    );
+    --accent-amber-cta-hover: light-dark(
+      var(--accent-amber-cta-hover-light),
+      var(--accent-amber-cta-hover-dark)
+    );
+    --accent-amber-cta-text: light-dark(
+      var(--accent-amber-cta-text-light),
+      var(--accent-amber-cta-text-dark)
+    );
+    --accent-amber-text: light-dark(var(--accent-amber-text-light), var(--accent-amber-text-dark));
+    --focus-ring: light-dark(var(--brand-accent-light), var(--brand-accent-dark));
+
+    --status-verified-text: light-dark(
+      var(--status-verified-text-light),
+      var(--status-verified-text-dark)
+    );
+    --status-verified-bg: light-dark(
+      var(--status-verified-bg-light),
+      var(--status-verified-bg-dark)
+    );
+    --status-verified-border: light-dark(
+      var(--status-verified-border-light),
+      var(--status-verified-border-dark)
+    );
+    --status-warn-text: light-dark(var(--status-warn-text-light), var(--status-warn-text-dark));
+    --status-warn-bg: light-dark(var(--status-warn-bg-light), var(--status-warn-bg-dark));
+    --status-warn-border: light-dark(
+      var(--status-warn-border-light),
+      var(--status-warn-border-dark)
+    );
+    --status-danger-text: light-dark(
+      var(--status-danger-text-light),
+      var(--status-danger-text-dark)
+    );
+    --status-danger-bg: light-dark(var(--status-danger-bg-light), var(--status-danger-bg-dark));
+    --status-danger-border: light-dark(
+      var(--status-danger-border-light),
+      var(--status-danger-border-dark)
+    );
+    --status-info-text: light-dark(var(--status-info-text-light), var(--status-info-text-dark));
+    --status-info-bg: light-dark(var(--status-info-bg-light), var(--status-info-bg-dark));
+    --status-info-border: light-dark(
+      var(--status-info-border-light),
+      var(--status-info-border-dark)
+    );
+    --status-neutral-text: light-dark(
+      var(--status-neutral-text-light),
+      var(--status-neutral-text-dark)
+    );
+    --status-neutral-bg: light-dark(var(--status-neutral-bg-light), var(--status-neutral-bg-dark));
+    --status-neutral-border: light-dark(
+      var(--status-neutral-border-light),
+      var(--status-neutral-border-dark)
+    );
+  }
+
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports not (color: light-dark(white, black)) {
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+      --bg-page: var(--bg-page-dark);
+      --bg-surface: var(--bg-surface-dark);
+      --bg-raised: var(--bg-raised-dark);
+      --bg-anchor: var(--brand-anchor-dark);
+      --border-default: var(--border-default-dark);
+      --border-subtle: var(--border-subtle-dark);
+      --text-primary: var(--text-primary-dark);
+      --text-secondary: var(--text-secondary-dark);
+      --text-muted: var(--text-muted-dark);
+      --action-primary-bg: var(--action-primary-bg-dark);
+      --action-primary-hover: var(--action-primary-hover-dark);
+      --action-primary-text: var(--action-primary-text-dark);
+      --accent-amber: var(--brand-accent-dark);
+      --accent-amber-cta-bg: var(--accent-amber-cta-bg-dark);
+      --accent-amber-cta-hover: var(--accent-amber-cta-hover-dark);
+      --accent-amber-cta-text: var(--accent-amber-cta-text-dark);
+      --accent-amber-text: var(--accent-amber-text-dark);
+      --focus-ring: var(--brand-accent-dark);
+      --status-verified-text: var(--status-verified-text-dark);
+      --status-verified-bg: var(--status-verified-bg-dark);
+      --status-verified-border: var(--status-verified-border-dark);
+      --status-warn-text: var(--status-warn-text-dark);
+      --status-warn-bg: var(--status-warn-bg-dark);
+      --status-warn-border: var(--status-warn-border-dark);
+      --status-danger-text: var(--status-danger-text-dark);
+      --status-danger-bg: var(--status-danger-bg-dark);
+      --status-danger-border: var(--status-danger-border-dark);
+      --status-info-text: var(--status-info-text-dark);
+      --status-info-bg: var(--status-info-bg-dark);
+      --status-info-border: var(--status-info-border-dark);
+      --status-neutral-text: var(--status-neutral-text-dark);
+      --status-neutral-bg: var(--status-neutral-bg-dark);
+      --status-neutral-border: var(--status-neutral-border-dark);
+    }
+  }
+
+  :root:has(> head > meta[name='color-scheme'][content='dark']) {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-raised: var(--bg-raised-dark);
+    --bg-anchor: var(--brand-anchor-dark);
+    --border-default: var(--border-default-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --action-primary-bg: var(--action-primary-bg-dark);
+    --action-primary-hover: var(--action-primary-hover-dark);
+    --action-primary-text: var(--action-primary-text-dark);
+    --accent-amber: var(--brand-accent-dark);
+    --accent-amber-cta-bg: var(--accent-amber-cta-bg-dark);
+    --accent-amber-cta-hover: var(--accent-amber-cta-hover-dark);
+    --accent-amber-cta-text: var(--accent-amber-cta-text-dark);
+    --accent-amber-text: var(--accent-amber-text-dark);
+    --focus-ring: var(--brand-accent-dark);
+    --status-verified-text: var(--status-verified-text-dark);
+    --status-verified-bg: var(--status-verified-bg-dark);
+    --status-verified-border: var(--status-verified-border-dark);
+    --status-warn-text: var(--status-warn-text-dark);
+    --status-warn-bg: var(--status-warn-bg-dark);
+    --status-warn-border: var(--status-warn-border-dark);
+    --status-danger-text: var(--status-danger-text-dark);
+    --status-danger-bg: var(--status-danger-bg-dark);
+    --status-danger-border: var(--status-danger-border-dark);
+    --status-info-text: var(--status-info-text-dark);
+    --status-info-bg: var(--status-info-bg-dark);
+    --status-info-border: var(--status-info-border-dark);
+    --status-neutral-text: var(--status-neutral-text-dark);
+    --status-neutral-bg: var(--status-neutral-bg-dark);
+    --status-neutral-border: var(--status-neutral-border-dark);
+  }
+}
